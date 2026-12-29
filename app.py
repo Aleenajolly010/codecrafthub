@@ -13,7 +13,7 @@ from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_file
 
 
 # -----------------------------------------------------------------------------
@@ -462,6 +462,10 @@ def handle_500(error):
         "error": "An unexpected internal server error occurred."
     }), 500
 
+@app.get("/")
+def home():
+    """Serve the web page."""
+    return send_file(Path(__file__).resolve().parent / "index.html")
 
 # -----------------------------------------------------------------------------
 # Application startup
